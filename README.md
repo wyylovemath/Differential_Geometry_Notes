@@ -60,7 +60,12 @@ Comprehensive lecture notes on **Differential Geometry**, covering fundamental c
   * **2.6 Geodesics**
     * *2.6.1* Definition and Basic Characterization
     * *2.6.2* Christoffel Symbols
-  * **2.7 Fundamental Theorem of Surface** (Existence & Uniqueness of Surfaces from f.f.f. and s.f.f.)
+  * **2.7 Fundamental Theorem of Surface**
+    * *2.7.1* Gauss-Weingarten Equations
+    * *2.7.2* Gauss-Codazzi Equations and Bonnet's Theorem
+    * *2.7.3* Generalization of Hopf Index Theorem
+    * *2.7.4* Euler Characteristic and Global Gauss-Bonnet Theorem
+  * **2.8** *(To be continued)*
 
 ---
 
@@ -100,7 +105,7 @@ Comprehensive lecture notes on **Differential Geometry**, covering fundamental c
 ## 📄 Key Highlights & Theorems Covered
 
 * **Classical Curve Theory:** Regular curves, Frenet-Serret frames, Curvature & Torsion, Fundamental Theorems of Curves, Hopf's Theorem, and the Isoperimetric Inequality.
-* **Surface Theory:** Regular surfaces, tangent planes, the First/Second/Third Fundamental Forms, the Gauss Map and Weingarten operator, classification of points, umbilical points, minimal surfaces (Weierstrass-Enneper representation, ruled surfaces, entire graphs, minimal surfaces of revolution), Gaussian curvature as an area-ratio invariant, geodesics and Christoffel symbols, and the Fundamental Theorem of Surface (uniqueness from the two fundamental forms).
+* **Surface Theory:** Regular surfaces, tangent planes, the First/Second/Third Fundamental Forms, the Gauss Map and Weingarten operator, classification of points, umbilical points, minimal surfaces (Weierstrass-Enneper representation, ruled surfaces, entire graphs, minimal surfaces of revolution), Gaussian curvature as an area-ratio invariant, geodesics and Christoffel symbols, Gauss-Weingarten and Gauss-Codazzi equations with Bonnet's Theorem, a generalization of the Hopf Index Theorem, and the Euler Characteristic with the Global Gauss-Bonnet Theorem.
 * **Topological & Smooth Structures:** Invariance of Dimension/Boundary, Smooth Atlases, Maximal Smooth Structures, and Regular Coordinate Balls.
 * **Calculus on Manifolds:** Smooth Maps, Diffeomorphisms, Tangent Bundles, Differentials, and Smooth Partitions of Unity with Applications.
 
