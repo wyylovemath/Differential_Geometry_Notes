@@ -1045,7 +1045,7 @@ $S$ is a minimal surface with isothermal parametrization $X(u, v)$ iff $\Delta X
 \end{itemize}
 
 \definition
-$X(z, \bar{z}) = (x^1, x^2, x^3)$. Let $\varphi = (\varphi^1, \varphi^2, \varphi^3)$ where $\varphi^i := \frac{\partial x^j}{\partial z}$. Then we define:
+$X(z, \bar{z}) = (x^1, x^2, x^3)$. Let $\varphi = (\varphi^1, \varphi^2, \varphi^3)$ where $\varphi^j := \frac{\partial x^j}{\partial z}$. Then we define:
 \[
 (\varphi)^2 := \sum_{j=1}^{3}\big(\varphi^j\big)^2 = \sum_{j=1}^{3}\left(\frac{\partial x^j}{\partial z}\right)^2 \quad\text{and}\quad |\varphi|^2 := \sum_{j=1}^{3}\big|\varphi^j\big|^2.
 \]
@@ -1390,7 +1390,7 @@ f = a\cosh\left(\frac{g - g_0}{a}\right), \quad a > 0.
 \begin{theorem}
 The Gaussian curvature of $p\in S$ can be computed by
 \[
-K = \lim_{n\to\infty}\frac{\mathrm{sgn\ area}\big(N(B_n)\big)}{B_n}
+K = \lim_{n\to\infty}\frac{\mathrm{sgn\ area}\big(N(B_n)\big)}{\text{area}(B_n)}
 \]
 where $B_1 \supseteq B_2 \supseteq \cdots \supseteq B_n \supseteq B_{n + 1} \supseteq \cdots$ are balls around $p$ with $\lim\limits_{n\to\infty}\mathrm{area}\big(B_n\big) = 0$, i.e.: $d\big(\mathrm{area}\circ N\big) = K\,d(\mathrm{area})$ where $N: S\to S^2$ Gauss map.
 \end{theorem}
@@ -1748,6 +1748,8 @@ Then we can check that
 \]
 and similarly that $\Phi_v = \Phi\Theta$.
 
+\subsection{Gauss-Weingarten Equations}
+
 \begin{theorem}
 \textit{Gauss-Weingarten Equations}. The matrices $\Lambda, \Theta$ satisfy the following:
 \[
@@ -1766,4 +1768,449 @@ Hence, $\Theta\Lambda + \Lambda_v = \Lambda\Theta + \Theta_u \iff \Lambda_v - \T
 
 \noindent\textbf{Rmk}: Note that this is a set of 9 equations. So now we want to reduce them.
 
-\noindent (\textit{Hw}). Study what is the exactness of vector field and the compatibility of PDE.
+\noindent (\textit{Hw}). Study what is the exactness of vector field and the compatibility of PDE: $F_{uv}=F_{vu}$.
+
+\subsection{Gauss-Codazzi Equations and Bonnet's Theorem}
+
+\noindent\textbf{Convention} (\textit{Einstein Summation Notation}). Repeated index means sum from 1 to 2, e.g.: we will use $\Gamma_{ij}^\ell\,X_\ell$ to denote $\Gamma_{ij}^1\,X_1+ \Gamma_{ij}^2\,X_2$.
+
+\begin{theorem}
+\textit{Gauss-Codazzi equations}. $\forall i, j, k, \ell\in\{1, 2\}$, the following two equations hold:
+\[
+R_{ijk}^\ell = \mathbb{I}_{ik}\,a_{\ell j} - \mathbb{I}_{ij}\,a_{\ell k} \quad\text{and}\quad \mathbb{I}_{ij,k} - \mathbb{I}_{ik,j} + \Gamma_{ij}^\ell\,\mathbb{I}_{\ell k} - \Gamma_{ik}^\ell\,\mathbb{I}_{\ell j} = 0
+\]
+where $R_{ijk}^\ell := \Gamma_{ik, j}^\ell - \Gamma_{ij, k}^\ell + \Gamma_{ik}^r\,\Gamma_{rj}^\ell - \Gamma_{ij}^r\,\Gamma_{rk}^\ell$ is called the curvature "tensor", and where the second equation above is called the \textit{Codazzi equation}.
+\end{theorem}
+
+\begin{proof}
+Since $\frac{\partial}{\partial u_j}\,X_{ik} = \frac{\partial}{\partial u_k}\,X_{ij}$, then use the Christoffel symbols:
+\[
+\frac{\partial}{\partial u_j}\left(\Gamma_{ik}^\ell\,X_\ell + \mathbb{I}_{ik}\,N\right) = \frac{\partial}{\partial u_k}\left(\Gamma_{ij}^\ell\,X_\ell + \mathbb{I}_{ij}\,N\right)
+\]
+
+\noindent\underline{WARNING}: here, ``$\ell$'' is the ``repeated summation tool'' and this ``$\ell$'' will then denote the ``$\ell$'' in statement. Then continue to compute:
+\[
+\Gamma_{ik, j}^\ell\,X_\ell + \Gamma_{ik}^\ell\,X_{\ell j} + \mathbb{I}_{ik, j}\,N + \mathbb{I}_{ik}\,N_j = \Gamma_{ij, k}^\ell\,X_\ell + \Gamma_{ij}^\ell\,X_{\ell k} + \mathbb{I}_{ij, k}\,N + \mathbb{I}_{ij}\,N_k
+\]
+Since $-dN = \big(a_{st}\big)$, then $N_j = -a_{\ell j}\,X_\ell$ and $N_k = -a_{\ell k}\,X_\ell$, so
+\[
+\Big(\Gamma_{ik, j}^\ell - \mathbb{I}_{ik}\,a_{\ell j}\Big)\,X_\ell + \mathbb{I}_{ik, j}\,N + \Gamma_{ik}^\ell\,X_{\ell j} = \Big(\Gamma_{ij, k}^\ell - \mathbb{I}_{ij}\,a_{\ell k}\Big)\,X_\ell + \mathbb{I}_{ij, k}\,N + \Gamma_{ij}^\ell\,X_{\ell k}
+\]
+By using the Christoffel symbols to plug in $X_{\ell j}$ and $X_{\ell k}$, we have:
+\[
+\Big(\Gamma_{ik, j}^\ell - \mathbb{I}_{ik}\,a_{\ell j}\Big)\,X_\ell + \mathbb{I}_{ik, j}\,N + \Gamma_{ik}^\ell\Big(\Gamma_{\ell j}^r\,X_r + \mathbb{I}_{\ell j}\,N\Big) = \Big(\Gamma_{ij, k}^\ell - \mathbb{I}_{ij}\,a_{\ell k}\Big)\,X_\ell + \mathbb{I}_{ij, k}\,N + \Gamma_{ij}^\ell\Big(\Gamma_{\ell k}^r\,X_r + \mathbb{I}_{\ell k}\,N\Big)
+\]
+Since $\Gamma_{ik}^\ell \Gamma_{\ell j}^r\,X_r = \Gamma_{ik}^r\Gamma_{rj}^\ell\,X_\ell$ and $\Gamma_{ij}^\ell \Gamma_{\ell k}^r \,X_r = \Gamma_{ij}^r\Gamma_{rk}^\ell\,X_\ell$, then
+\[
+\Big(\Gamma_{ik, j}^\ell - \mathbb{I}_{ik}\,a_{\ell j} + \Gamma_{ik}^r\,\Gamma_{rj}^\ell\Big)\,X_\ell + \Big(\mathbb{I}_{ik, j} + \Gamma_{ik}^\ell \,\mathbb{I}_{\ell j}\Big)\,N = \Big(\Gamma_{ij, k}^\ell - \mathbb{I}_{ij}\,a_{\ell k} + \Gamma_{ij}^r\,\Gamma_{rk}^\ell\Big)\,X_\ell + \Big(\mathbb{I}_{ij, k} + \Gamma_{ij}^\ell\,\mathbb{I}_{\ell k}\Big)\,N
+\]
+For the tangential part,
+\[
+\Gamma_{ik, j}^\ell - \Gamma_{ij, k}^\ell + \Gamma_{ik}^r\,\Gamma_{rj}^\ell - \Gamma_{ij}^r\,\Gamma_{rk}^\ell = \mathbb{I}_{ik}\,a_{\ell j} - \mathbb{I}_{ij}\,a_{\ell k}
+\]
+which gives the first equation, and for the normal part,
+\[
+\mathbb{I}_{ij,k} - \mathbb{I}_{ik,j} + \Gamma_{ij}^\ell\,\mathbb{I}_{\ell k} - \Gamma_{ik}^\ell\,\mathbb{I}_{\ell j} = 0
+\]
+which is the second equation.
+\end{proof}
+
+\noindent\textbf{Remark}: $N_{uv} = N_{vu}$ is equivalent to two of the Codazzi equation, which is a strong condition instead of a trivial fact, since the Gauss map is a map instead of a function. 
+\begin{proof}
+Since $e := -\langle N_u,\ X_u\rangle$, then $e_v = -\langle N_{uv},\ X_u\rangle - \langle N_u,\ X_{uv}\rangle$, where
+\[
+\big\langle -N_u,\ X_{uv}\big\rangle = \big\langle a_{11}\,X_1 + a_{21}\,X_2,\ \Gamma_{12}^1\,X_1 + \Gamma_{12}^2\,X_2 + \mathbb{I}_{12}\,N\big\rangle
+\]
+\[
+= \big(a_{11}\,E + a_{21}\,F\big)\,\Gamma_{12}^1 + \big(a_{11}\,F + a_{21}\,G\big)\,\Gamma_{12}^2
+\]
+\[
+= e\,\Gamma_{12}^1 + f\,\Gamma_{12}^2
+\]
+so $\big\langle N_{uv},\ X_u\big\rangle = \mathbb{I}_{11}\,\Gamma_{12}^1 + \mathbb{I}_{12}\,\Gamma_{12}^2 - \mathbb{I}_{11,2}$. Similarly, $\big\langle N_{vu},\ X_u\big\rangle = \mathbb{I}_{12}\,\Gamma_{11}^1 + \mathbb{I}_{22}\,\Gamma_{11}^2 - \mathbb{I}_{12,1}$. Hence,
+\begin{align*}
+    \big\langle N_{vu} - N_{uv},\ X_u\big\rangle = \mathbb{I}_{11,2} - \mathbb{I}_{12,1} + \Gamma_{11}^\ell\,\mathbb{I}_{\ell 2} - \Gamma_{12}^\ell\,\mathbb{I}_{1\ell} = \mathbb{I}_{11,2} - \mathbb{I}_{12,1} + \Gamma_{11}^\ell\,\mathbb{I}_{\ell 2} - \Gamma_{12}^\ell\,\mathbb{I}_{\ell 1} \quad (*)
+\end{align*}
+Similarly,
+\[
+\big\langle N_{vu} - N_{uv},\ X_v\big\rangle = \mathbb{I}_{21,2} - \mathbb{I}_{22,1} + \Gamma_{21}^\ell\,\mathbb{I}_{\ell 2} - \Gamma_{22}^\ell\,\mathbb{I}_{\ell 1} \quad (**)
+\]
+Since $\langle N_u,\ N\rangle = \langle N_v,\ N\rangle = 0$, then
+\[
+\big\langle N_{uv},\ N\big\rangle + \big\langle N_u,\ N_v\big\rangle = 0 \quad\text{and}\quad \big\langle N_{vu},\ N\big\rangle + \big\langle N_v,\ N_u\big\rangle = 0
+\]
+so $\big\langle N_{vu} - N_{uv},\ N\big\rangle = 0$. Hence,
+\[
+N_{vu} = N_{uv} \iff (*) = 0 \quad\text{and}\quad (**) = 0
+\]
+where RHSs of $(*)$ and $(**)$ are the Codazzi equations with $(i, j, k) = (1, 1, 2)$ respectively $(i, j, k) = (2, 1, 2)$.
+\end{proof}
+
+\begin{corollary}
+$K = R_{121}^1/E$, which means the Gaussian curvature is intrinsic, i.e.: it only depends on the f.f.f.
+\end{corollary}
+
+\begin{proof}
+By the Gauss-Codazzi equation 1,
+\[
+R_{121}^2 = \mathbb{I}_{11}\,a_{22} - \mathbb{I}_{12}\,a_{12} = e\,a_{22} - f\,a_{21}.
+\]
+Since
+\[
+\begin{pmatrix}a_{11} & a_{12}\\ a_{21} & a_{22}\end{pmatrix} = -dN = I^{-1}\mathbb{I} = \frac{1}{EG - F^2}\begin{pmatrix}G & -F\\ -F & E\end{pmatrix}\begin{pmatrix}e & f\\ f & g\end{pmatrix}
+\]
+then $a_{21} = \frac{-eF + fE}{EG - F^2}$ and $a_{22} = \frac{-fF + gE}{EG - F^2}$, so plug in:
+\[
+R_{121}^2 = e\cdot\frac{-fF + gE}{EG - F^2} - f\cdot\frac{-eF + fE}{EG - F^2} = E\cdot\frac{eg - f^2}{EG - F^2} = EK
+\]
+\end{proof}
+
+\begin{theorem}
+\textit{Bonnet's}. Given $A_{ij}$ and $B_{ij}$ on an open set $U(\subseteq\mathbb{R}^2)\to\mathbb{R}^3$ satisfying Gauss-Codazzi equations, then there is a parametrization $X: U\to\mathbb{R}^3$ with f.f.f. ${I}_{ij} = A_{ij}$ and s.f.f. $\mathbb{I}_{ij} = B_{ij}$.
+\end{theorem}
+
+\noindent\textbf{Remark}: This thm gives us the existence of surface to Gauss-Codazzi equations.
+
+\subsection{Generalization of Hopf Index Theorem}
+
+\subsubsection{``Small'' Generalization}
+
+\noindent Recall that $\alpha(s)$ p.a.l. periodic with period $a$, plane curve, then the Hopf index thm says:
+\[
+\int_\alpha K\,ds =\int_0^aK(s)ds= \int_\alpha \theta'(s)\,ds = \pm 2\pi.
+\]
+Then we make a small generalization here: Suppose $\alpha: [0, \infty)\to\mathbb{R}^2$ with $\alpha_{i+1} := \alpha\big|_{[a_i, a_{i + 1})}$ piecewise smooth, where $0 = a_0 < a_1 < \cdots < a_n = a$. Let
+\[
+\theta_{i+1} := \lim_{t\to a_{i}^+}\theta\big(\alpha_{i+1}(t)\big) - \lim_{t\to a_{i}^-}\theta\big(\alpha_{i}(t)\big)
+\]
+Then:
+\[
+\sum_{i = 1}^n\left(\int_{\alpha_i}K(s)\,ds + \theta_i\right) = \pm 2\pi
+\]
+
+\subsubsection{Local Hopf Index Theorem on Surface}
+
+\begin{lemma}
+For every surface $S$, we can find a coordinate patch $X$ such that f.f.f. ${I}_{ij} = 0$ for $i\neq j$ and basis such that s.f.f. $\mathbb{I}_{ij} = 0$ for $i\neq j$. Under this coordinate patch, the Gaussian curvature
+\[
+K = -\frac{1}{2\sqrt{EG}}\left(\frac{\partial}{\partial u}\left(\frac{G_u}{\sqrt{EG}}\right) + \frac{\partial}{\partial v}\left(\frac{E_v}{\sqrt{EG}}\right)\right)
+\]
+\end{lemma}
+
+\begin{proof}
+Let $p\in S$. If $p$ is an umbilical point, then $-dN_p = \lambda\begin{pmatrix}1 & 0\\ 0 & 1\end{pmatrix}$ for some $\lambda$. Then $\{X_u, X_v\}$ is the desired basis for $T_pS$:
+\[
+F = \big(\mathbb{I}_p\big)_{12} = \big(\mathbb{I}_p\big)_{21} = -\langle X_u, N_v\rangle = \lambda\langle X_u, X_v\rangle = 0
+\]
+If $p$ is not an umbilical point, then let $\lambda_1 < \lambda_2$ be principal curvatures of $p$ and let $e_1, e_2\in T_pS$ be the principal directions of $p$ w.r.t. $\lambda_1$ respectively $\lambda_2$. Then take $X: U\to S$ such that $X_u = e_1$ and $X_v = e_2$. Hence, $\{X_u, X_v\}$ is the desired basis for $T_pS$:
+\begin{itemize}
+\item $F = \langle X_u, X_v\rangle = 0$, since $\lambda_1\neq\lambda_2$ and
+\[
+\lambda_1\langle X_u, X_v\rangle = \big\langle -dN_p\,X_u,\ X_v\big\rangle = \big\langle X_u,\ -dN_p\,X_v\big\rangle = \big\langle X_u, \lambda_2 X_v\big\rangle = \lambda_2\langle X_u, X_v\rangle
+\]
+\item $f = 0$, since
+\[
+f = -\big\langle X_u,\ N_v\big\rangle = -\big\langle X_u,\ dN_p\,X_v\big\rangle = -\big\langle X_u,- \lambda_2\,X_v\big\rangle = \lambda_2\,F = 0
+\]
+\end{itemize}
+For the second statement, let $I = \begin{pmatrix}E & 0\\ 0 & G\end{pmatrix}$. Then $I^{-1} = \begin{pmatrix}1/E & 0\\ 0 & 1/G\end{pmatrix}$ and
+\[
+\frac{\partial{I}_{11}}{\partial u_1} = E_u, \quad \frac{\partial{I}_{12}}{\partial u_1} = 0, \quad \frac{\partial{I}_{22}}{\partial u_1} = G_u, \quad \frac{\partial{I}_{11}}{\partial u_2} = E_v, \quad \frac{\partial{I}_{12}}{\partial u_2} = 0, \quad \frac{\partial{I}_{22}}{\partial u_2} = G_v.
+\]
+Hence, by the Gauss equation,
+\[
+\Gamma_{11}^1 = \frac{1}{2}\left(\big(I^{-1}\big)_{11}\left(\frac{\partial\mathbb{I}_{11}}{\partial u_1} + \frac{\partial\mathbb{I}_{11}}{\partial u_1} - \frac{\partial\mathbb{I}_{11}}{\partial u_1}\right) + 0\cdot(\cdots)\right) = \frac{E_u}{2E}
+\]
+\[
+\Gamma_{12}^1 = \frac{1}{2}\left(\big(I^{-1}\big)_{11}\left(\frac{\partial\mathbb{I}_{11}}{\partial u_2} + \frac{\partial\mathbb{I}_{12}}{\partial u_1} - \frac{\partial\mathbb{I}_{12}}{\partial u_1}\right) + 0\cdot(\cdots)\right) = \frac{E_v}{2E}
+\]
+\[
+\Gamma_{22}^1 = \frac{1}{2}\left(\big(I^{-1}\big)_{11}\left(\frac{\partial\mathbb{I}_{21}}{\partial u_2} + \frac{\partial\mathbb{I}_{12}}{\partial u_2} - \frac{\partial\mathbb{I}_{22}}{\partial u_1}\right) + 0\cdot(\cdots)\right) = -\frac{G_u}{2E}
+\]
+\[
+\Gamma_{11}^2 = \frac{1}{2}\left(0\cdot(\cdots) + \big(I^{-1}\big)_{22}\left(\frac{\partial\mathbb{I}_{12}}{\partial u_1} + \frac{\partial\mathbb{I}_{21}}{\partial u_1} - \frac{\partial\mathbb{I}_{11}}{\partial u_2}\right)\right) = -\frac{E_v}{2G}
+\]
+\[
+\Gamma_{12}^2 = \frac{1}{2}\left(0\cdot(\cdots) + \big(I^{-1}\big)_{22}\left(\frac{\partial\mathbb{I}_{12}}{\partial u_2} + \frac{\partial\mathbb{I}_{22}}{\partial u_1} - \frac{\partial\mathbb{I}_{12}}{\partial u_2}\right)\right) = \frac{G_u}{2G}
+\]
+\[
+\Gamma_{22}^2 = \frac{1}{2}\left(0\cdot(\cdots) + \big(I^{-1}\big)_{22}\left(\frac{\partial\mathbb{I}_{22}}{\partial u_2} + \frac{\partial\mathbb{I}_{22}}{\partial u_2} - \frac{\partial\mathbb{I}_{22}}{\partial u_2}\right)\right) = \frac{G_v}{2G}
+\]
+Thus,
+\[
+\Gamma_{11, 2}^2 = \frac{\partial}{\partial v}\left(-\frac{E_v}{2G}\right) = -\frac{1}{2}\cdot\frac{E_{vv}G - E_vG_v}{G^2} = -\frac{1}{2}\left(\frac{E_{vv}}{G} - \frac{E_v\,G_v}{G^2}\right)
+\]
+\[
+\Gamma_{12, 1}^2 = \frac{\partial}{\partial u}\left(\frac{G_u}{2G}\right) = \frac{1}{2}\cdot\frac{G_{uu}G - G_u^2}{G^2} = \frac{1}{2}\left(\frac{G_{uu}}{G} - \frac{G_u^2}{G^2}\right)
+\]
+and then
+\[
+EK=R_{121}^2 = \Gamma_{11, 2}^2 - \Gamma_{12, 1}^2 + \Gamma_{11}^1\,\Gamma_{12}^2 + \Gamma_{11}^2\,\Gamma_{22}^2 - \Gamma_{12}^1\,\Gamma_{11}^2 - \Gamma_{12}^1\,\Gamma_{21}^2
+\]
+\[
+= -\frac{1}{2}\left(\frac{E_{vv}}{G} + \frac{G_{uu}}{G} - \frac{E_vG_v + G_u^2}{2G^2} - \frac{E_uG_u + E_v^2}{2EG}\right)
+\]
+Note that
+\[
+\frac{\partial}{\partial u}\left(\frac{G_u}{\sqrt{EG}}\right) + \frac{\partial}{\partial v}\left(\frac{E_v}{\sqrt{EG}}\right) = \frac{G_{uu}\sqrt{EG} - G_u\frac{\partial}{\partial u}\sqrt{EG}}{EG} + \frac{E_{vv}\sqrt{EG} - E_v\frac{\partial}{\partial v}\sqrt{EG}}{EG}
+\]
+\[
+= \frac{1}{EG}\left(G_{uu}\sqrt{EG} - G_u\frac{E_uG + EG_u}{2\sqrt{EG}} + E_{vv}\sqrt{EG} - E_v\frac{E_vG + EG_v}{2\sqrt{EG}}\right)
+\]
+\[
+= \frac{G_{uu}}{\sqrt{EG}} + \frac{E_{vv}}{\sqrt{EG}} - \frac{E_uG_u + E_v^2}{2E\sqrt{EG}} - \frac{E_vG_v + G_u^2}{2G\sqrt{EG}}
+\]
+\[
+= \sqrt{\frac{G}{E}}\left(\frac{E_{vv}}{G} + \frac{G_{uu}}{G} - \frac{E_vG_v + G_u^2}{2EG} - \frac{E_uG_u + E_v^2}{2G^2}\right)
+\]
+Therefore,
+\[
+\frac{EK}{\frac{\partial}{\partial u}\left(\frac{G_u}{\sqrt{EG}}\right) + \frac{\partial}{\partial v}\left(\frac{E_v}{\sqrt{EG}}\right)} = \frac{-\frac{1}{2}}{\sqrt{\frac{G}{E}}} = -\frac{1}{2}\sqrt{\frac{E}{G}}
+\]
+\end{proof}
+
+\begin{lemma}
+Suppose $X: U\to S$ be an orthogonal parametrization and $\beta(s) = \big(u(s), v(s)\big)\in U$ is a periodic simple curve. Then the geodesic curvature of $\alpha = X\circ\beta$ is:
+\[
+K_g = \frac{1}{2\sqrt{EG}}\left(G_u\,\frac{dv}{ds} - E_v\,\frac{du}{ds}\right) + \theta'(s)
+\]
+where $\theta(s)$ is the angle between $X_u$ and $\alpha'(s)$ in $T_{\alpha(s)}S$.
+\end{lemma}
+
+\begin{proof}
+Let $y = \frac{X_u}{\sqrt{E}}$ and $z = \frac{X_v}{\sqrt{G}}$. Then $\{y, z, N\}$ is an orthonormal basis for $\mathbb{R}^3$ and $\alpha'(s) = \cos\theta(s)\,y + \sin\theta(s)\,z$ $\big(= T_\alpha(s)\big)$. Then
+\[
+\alpha''(s) = -\theta'\sin\theta\,y + \cos\theta\,y' + \theta'\cos\theta\,z + \sin\theta\,z' \quad (*)
+\]
+Hence,
+\begin{align*}
+    K_g(s) &:= \big\langle N\times\alpha',\ \alpha''\big\rangle = \Big\langle\big(y\times z\big)\big(\cos\theta\,y + \sin\theta\,z\big),\ \alpha''\Big\rangle\\
+    &= \big\langle\cos\theta\,z + \sin\theta\,(-y),\ \alpha''\big\rangle\\
+    &\stackrel{(*)}{=} \theta'\sin^2\theta + \cos^2\theta\big\langle y', z\rangle + \theta'\cos^2\theta - \sin^2\theta\big\langle y, z'\big\rangle\\
+    &= \theta' + \cos^2\theta\big(\big\langle y', z\rangle + \big\langle y, z'\big\rangle\big) - \big\langle y, z'\big\rangle\\
+    &= \theta' + \cos^2\theta\,\langle y, z\rangle' - \langle y, z'\rangle\\
+    &= \theta' - \langle y, z'\rangle.
+\end{align*}
+On the other hand, $\langle y, z'\rangle = \Big\langle\frac{X_u}{\sqrt{E}},\ \Big(\frac{X_v}{\sqrt{G}}\Big)'\Big\rangle$. Compute:
+\[
+\Big\langle\frac{X_u}{\sqrt{E}},\ \Big(\frac{X_v}{\sqrt{G}}\Big)_u\Big\rangle = \frac{1}{2\sqrt{EG}}\big\langle X_u,\ X_{vu}\big\rangle = \frac{1}{2\sqrt{EG}}\Big\langle X_u,\ X_{u}\Big\rangle_v = \frac{E_v}{2\sqrt{EG}}
+\]
+and 
+\[
+\Big\langle \frac{X_u}{\sqrt{E}}, \Big(\frac{X_v}{\sqrt{G}}\Big)_v \Big\rangle = \frac{1}{\sqrt{EG}}\Big\langle X_u,X_{vv} \Big\rangle = \frac{1}{\sqrt{EG}}\Big\langle X_u, X_v\Big\rangle_v - \Big\langle X_{uv}, X_v \Big\rangle = -\frac{1}{2\sqrt{EG}} \Big\langle X_v ,X_v \Big\rangle_u = \frac{-G_u}{2\sqrt{EG}}
+\]
+Hence,
+\[
+K_g = \theta' - \Big\langle\frac{X_u}{\sqrt{E}},\ \Big(\frac{X_v}{\sqrt{G}}\Big)'\Big\rangle = \theta' - \Big\langle\frac{X_u}{\sqrt{E}},\ \Big(\frac{X_v}{\sqrt{G}}\Big)_u\,u' + \Big(\frac{X_v}{\sqrt{G}}\Big)_v\,v'\Big\rangle
+\]
+\[
+= \theta' + \frac{1}{2\sqrt{EG}}\left(G_u\,\frac{dv}{ds} - E_v\,\frac{du}{ds}\right)
+\]
+\end{proof}
+
+\begin{theorem}
+\textit{Local Hopf index theorem on surface}. Let $X: U\to S$ be orthogonal coordinate patch, i.e.: $F = 0$ $\big({I}_{ij} = 0$ for $i\neq j\big)$ such that the map $X$ is compatible with the orientation of $X$. Suppose $\beta: J\to U$ is a periodic curve with $\beta$ injective on $[0, a)$ and positively oriented. Then $\alpha = X\circ\beta$ is also periodic with $\alpha\big|_{[0, a)}$ injective and positively oriented. Suppose $\beta$ is chosen such that $\alpha$ is p.a.l. Then:
+\[
+\int_\alpha K_g(s)\,ds + \iint_R K\,dA = 2\pi
+\]
+where $R = $ the region held by the curve $\alpha$, i.e.: $\partial R = \alpha$.
+\end{theorem}
+
+\begin{proof}
+By Green's theorem,
+\[
+\int_\alpha\left(\frac{G_u}{2\sqrt{EG}}\,\frac{dv}{ds} - \frac{E_v}{2\sqrt{EG}}\,\frac{du}{ds}\right)ds = \iint_R\left(\Big(\frac{E_v}{2\sqrt{EG}}\Big)_v + \Big(\frac{G_u}{2\sqrt{EG}}\Big)_u\right)du\,dv
+\]
+Then by the first Lemma in this subsection,
+\[
+\int_\alpha\left(\frac{G_u}{2\sqrt{EG}}\,\frac{dv}{ds} - \frac{E_v}{2\sqrt{EG}}\,\frac{du}{ds}\right)ds = \iint_R -\sqrt{EG}\,K\,du\,dv.
+\]
+Since $F = 0$, then $dA = \sqrt{EG - F^2}\,du\,dv = \sqrt{EG}\,du\,dv$, so
+\[
+\int_\alpha\left(\frac{G_u}{2\sqrt{EG}}\,\frac{dv}{ds} - \frac{E_v}{2\sqrt{EG}}\,\frac{du}{ds}\right)ds = -\iint_R K\,dA. \quad (*)
+\]
+Let $\gamma$ be the angle between $\beta'$ and $u$-axis. Then by the Hopf index theorem,
+\[
+\int_\beta\gamma'(s)\,ds = 2\pi
+\]
+where Hopf index is chosen to be $2\pi$ instead of $-2\pi$ is because the orientation of $\beta$ is positive. If $X$ is isothermal, then $\forall p= a (du)+b(dv),q=c(du)+ d(dv) \in \mathbb{R}^2$,
+\[
+\cos \angle (dX(p),dX(q)) = \frac{\langle dX(p), dX(q) \rangle}{\|dX(p)\|\|dX(q)\|} = \frac{Eac+F(ad+bc)+Gbd}{\sqrt{E}\,|p| \cdot \sqrt{G} \,|q|} = \frac{ac+bd}{|p||q|} = \cos \angle (p,q)
+\]
+so it is angle-preserving and hence $\theta= \gamma$. Then
+\[
+\int_\alpha \theta'ds=\int_\beta \gamma'ds=2\pi
+\]
+Otherwise, if $X$ is not isothermal, then let $\beta (t)= (u(t),v(t))$ and consider $A= \begin{pmatrix}
+    \sqrt{E} &0\\
+    0& \sqrt{G}
+\end{pmatrix}$. Note that
+\[
+\cos \theta= \frac{\langle \alpha', X_u\rangle}{\| \alpha'\| \|X_u\|} = \frac{\langle u'X_u+v'X_v,X_u\rangle}{1 \cdot \sqrt{E}} = \frac{\langle A\beta',Adu\rangle}{\|A\beta'\| \|Adu\|} = \cos \angle (A\beta', Adu) \Rightarrow \theta=\angle (A\beta', Adu)
+\]
+Furthermore, $\angle (A\beta', Adu)= \angle (A\beta', du)$ since $Adu$ and $du$ are of the same direction, so $\theta= \angle (A\beta', du) = \angle (A\beta', u\text{-axis})$. Now we denote $\beta'(t) = x(t) +iy(t)$, then
+\[
+\theta= \angle(A\beta', u\text{-axis}) =\text{Arg}(\sqrt{E}x+i \sqrt{G}y) \;\text{ and } \; \gamma= \text{Arg} (x+iy)
+\]
+Hence,
+\[
+\theta(t)- \gamma(t)= \text{Arg} \big( \frac{\sqrt{E}x^2+\sqrt{G}y^2 +i(\sqrt{E}-\sqrt{G})xy}{x^2+y^2}\big) =: \text{Arg} (z)
+\]
+Note that $\text{Re} (z)>0$, so $\theta(t)-\gamma(t) \in (-\frac{\pi}{2}, \frac{\pi}{2})$ and hence $\big(\theta(a)-\gamma(a)\big) - \big(\theta(0) -\gamma(0)\big) \in (-\pi,\pi)$. On the other hand, $\theta(a) \equiv \theta(0) \pmod{2\pi}$ and $\gamma(a) \equiv \gamma(0) \pmod{2\pi}$. Thus,
+\[
+\int_0^a \theta'ds -\int_0^a \gamma'ds = \big(\theta(a)-\gamma(a)\big) - \big(\theta(0) -\gamma(0)\big) =2k\pi \in (-\pi,\pi) \Rightarrow \int_0^a \theta'ds =\int_0^a \gamma'ds
+\]
+In conclusion, whether $X$ is isothermal or not, we all have:
+\[
+\int_\alpha \theta'ds =\int_\beta \gamma'ds =2\pi \quad (**)
+\]
+Therefore, by $(*)$, $(**)$, and the second Lemma in this subsection,
+\[
+\int_\alpha K_g(s)\,ds \stackrel{\text{lemma}}{=} \int_\alpha\left(\frac{G_u}{2\sqrt{EG}}\,\frac{dv}{ds} - \frac{E_v}{2\sqrt{EG}}\,\frac{du}{ds}\right)ds + \int_\alpha\theta'(s)\,ds \stackrel{(*)\ (**)}{=} -\iint_R K\,dA + 2\pi
+\]
+\end{proof}
+
+\noindent\textbf{Remark}: When $S=$ plane, $K = 0$ and $K_g = K_\alpha \Rightarrow$ this generalization recovers the Hopf index thm, with positive orientation.
+
+\begin{corollary}
+Suppose $\alpha: [0, a)\to S$ is piecewise smooth curve on $S$ that is injective, p.a.l., positively oriented. Let $\alpha_{i+1}: [a_i, a_{i + 1})\to S$, $\theta_i$ be the angle between $\alpha_i$ and $\alpha_{i + 1}$, i.e.: $\theta_i$'s are the outer angles. Then:
+\[
+\sum_{i=1}^{n}\int_{\alpha_i}K_g\,ds + \iint_R K\,dA + \sum_{i=1}^{n}\theta_i = 2\pi
+\]
+\end{corollary}
+
+\noindent\textbf{Example}:
+\begin{itemize}
+\item When $S = $ plane, then $K\equiv 0$. Suppose we are using geodesics to construct a polygon, i.e.: consider a polygon bounded by geodesics, then $\sum_{i=1}^{n}\theta_i = 2\pi$.
+\item More generally, we consider the $n$-gon with geodesic boundaries, i.e.: construct polygon using geodesics, on a surface having orthogonal coordinate patch. Let $\phi_i :=$ the interior angles of the $n$-gon. Then
+\[
+\phi_i = \pi - \theta_i
+\]
+Hence,
+\[
+\sum_{i=1}^{n}\phi_i = n\pi - \sum_{i=1}^{n}\theta_i \stackrel{\text{coro.}}{=} n\pi - \left(2\pi - \iint_R K\,dA\right) = (n - 2)\pi + \iint_R K\,dA
+\]
+In particular:
+\begin{itemize}
+\item $\pi<$ the sum of interior angles of the triangle bounded by three great circles on $S^2$.
+\item $\pi=$ the sum of interior angles of the triangle bound by three straight lines on plane.
+\item $\pi>$ the sum of interior angles of the triangle bounded by the equator, one of meridians and the geodesic with the Clairaut relation $0 < |f\cos\theta| < 1$.
+\end{itemize}
+\item Consider a sphere of radius $R$ and three great circles $L_1, L_2$ and $L_3$. Let $T$ denote one of the two triangles bounded by $L_1, L_2$ and $L_3$, and $\alpha, \beta, \gamma$ denote interior angles. The sector area bounded by great circles with $\alpha = 2\cdot\frac{\alpha}{2\pi}\cdot 4\pi R^2 = 4\alpha R^2$ and similarly for $\beta, \gamma$. If we denote $A :=$ area of $T$, then
+\[
+\big(4\alpha R^2 - 2A\big) + \big(4\beta R^2 - 2A\big) + \big(4\gamma R^2 - 2A\big) + 2A = 4\pi R^2
+\]
+so $A = R^2\big(\alpha + \beta + \gamma - \pi\big)$. Hence,
+\[
+\int_T K\,dA = \int_T\frac{1}{R^2}\,dA = \frac{1}{R^2}\,A = \alpha + \beta + \gamma - \pi.
+\]
+Therefore,
+\[
+\int_T K\,dA + \sum\text{ exterior angles} + \sum\int K_g\,ds = \alpha + \beta + \gamma - \pi + 3\pi - \big(\alpha + \beta + \gamma\big) = 2\pi.
+\]
+\end{itemize}
+
+\begin{corollary}
+    Let $R$ be a geodesic triangle and let $\phi_i$ be the interior angles of R. Then
+    \[
+    \int\int_R KdA= (\phi_1+\phi_2+ \phi_3) - \pi
+    \]
+\end{corollary}
+
+
+
+\subsection{Euler Characteristic and Global Gauss-Bonnet Theorem}
+
+\definition{Triangulation}\\
+Let $S$ be a surface. A region $T\subseteq S$, which consists of three piecewise smooth parts with external angles $\alpha_1, \alpha_2, \alpha_3$, is called a \textit{triangle}.
+
+\noindent A \textit{triangulation} of surface $S$ is a family $\mathcal{T}$ of triangles $\{T_i\}_{i=1}^n$ such that:
+\begin{itemize}
+\item $\bigcup_{i=1}^{n}T_i = S$, and
+\item if $T_i\cap T_j\neq\emptyset$, then the intersection is either a common edge or a common vertex.
+\end{itemize}
+
+\definition{Euler Characteristic}\\
+For surface $S$, $\chi(S) := \#V - \#E + \#F$, used to triangulate $S$.
+
+\noindent\textbf{Example}:
+\begin{itemize}
+\item $S^2$ can be triangulated by using two great circles. Hence, $\chi\big(S^2\big) = 2 - 4 + 4 = 2$.
+\item $T^2$ can be triangulated as in topology. Hence, $\chi\big(T^2\big) = 9 - 27 + 18 = 0$. Furthermore, since $T^2$ is without boundary, then every edge belongs to two triangles, so $3F = 2E$. Since $\chi\big(T^2\big) = V - E + F = 0$, then $E = 3V$, $F = 2V$. Since every two vertices shares at most one edge, then
+\[
+3V = E\le\binom{V}{2} = \frac{V(V - 1)}{2}
+\]
+which gives $V\ge 7$. Therefore, \#\,triangles in the triangulation of $T^2$ is at least $7$.
+\item $\chi\big(T^2 - \text{one triangle}\big) = 0 - 1 = -1$
+\end{itemize}
+
+\definition{Connected Sum}\\
+Let $S_1$ and $S_2$ be surfaces. The \textit{connected sum} $S_1\#S_2$ of $S_1$ and $S_2$ is defined by removing one triangle from each surface and glue them together along boundary of removed triangle.
+
+\noindent\textbf{Example}: $\chi\big(T^2\,\#\,T^2\big) = 0 + 0 - 2 = -2$, directly by triangulation of $T^2$. More genrally:
+
+\begin{proposition}
+$\chi\big(S_1\#S_2\big) = \chi\big(S_1\big) + \chi\big(S_2\big) - \chi\big(S^2\big) = \chi\big(S_1\big) + \chi\big(S_2\big) - 2$.
+\end{proposition}
+
+\begin{theorem}
+\textit{Classification of surfaces}.
+\begin{enumerate}
+\item Any orientable compact surface without boundary is classified by \# of genus (where we denote the surface of $g$ genus by $S_g$). Furthermore,
+\begin{enumerate}
+\item[(a)] for $g > 1$, $S_g\cong\underset{i=1}{\overset{g}{\#}}\ T^2$
+\item[(b)] $\chi\big(S_g\big) = 2 - 2g$.
+\end{enumerate}
+\item Any non-orientable surface is the connected sum of $\mathbb{RP}^2$'s.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}
+    Global Gauss-Bonnet Theorem. Let $M$ be a compact orientable surface with piecewise smooth boundary. If $\varepsilon_k$ denote the exterior angles of $\partial M$, then
+    \[
+    \int_{\partial M}K_g\:ds + \int\int_M KdA + \sum \varepsilon_k = 2\pi \chi(M)
+    \]
+\end{theorem}
+
+\begin{corollary}
+    Let $M$ be a compact orientable surface without boundary that is not homeomorphic to $S^2$. Then there is three points such that $K>0,<0$ and $=0$.
+\end{corollary}
+
+\begin{proof}
+    By the classification of orientable surfaces, $\chi (M)\leq 0$. Hence, by the global Gauss-Bonnet Thm, $\int\int_MKdA \leq 0$. Since $M$ is compact orientable and closed, then the point farthest from the origin has Gaussian curvature $K>0$. Hence, there is a point such that $K<0$. Since $K(p)$ is a continuous map on compact $M$, then by the intermediate value thm, there is a point such that $K=0$.
+\end{proof}
+
+\begin{corollary}
+    The only closed geodesic on Catenoid is the equator $\gamma_0$.
+\end{corollary}
+
+\begin{proof}
+    Using the parametrization $X(u,v)= (\cosh v\cos u, \cosh v\sin u, v)$, we can get:
+    \[
+    K(p)<0 \;\;,\forall p \;\;(*)
+    \]
+    Suppose on the contrary that there is a closed geodesic $\gamma$ on Catenoid.
+    \begin{itemize}
+        \item If $\gamma \cap \gamma_0 =\emptyset$, then consider the surface $S$ between $\gamma$ and $\gamma_0$. Since $\chi(S)=0$, then by the global Gauss-Bonnet Theorem and $(*)$:
+        \[
+        0 \overset{(*)}{<} \int\int_SKdA =0
+        \]
+        contradiction.
+        \item Otherwise, if $\gamma\cap \gamma_0 \neq \emptyset$, then by the closed-ness of $\gamma$ and $\gamma_0$, the intersection must contain at least two points, say $p_1,p_2$. Then consider one $R$ of the regions bounded by $\gamma$ and $\gamma_0$ whose boundary contains $p_1$ and $p_2$. Then $R \cong D^2$, whose Euler characteristic $\chi(R)=1$. Hence, by the global Gauss-Bonnet Theorem :
+        \[
+        \int\int_RKdA >0
+        \]
+        contradicting to $(*)$.
+    \end{itemize}
+\end{proof}
+
+\section{Ungiven}
+
+\noindent Consider a cube $C$. Then $\forall$ face $F$ of $C$, $N(F) = \{p\}\subseteq S^2$. For any three faces $a, b, c$ that shares one vertex $v$, let $\{\bar{a}\} = N(a)$, $\{\bar{b}\} = N(b)$, $\{\bar{c}\} = N(c)$. Since every two points on $S^2$ can be connected by a great circle, then $\bar{a}, \bar{b}, \bar{c}$ bound a geodesic triangle $T$. Since $K = \frac{dA(N)}{dA}$, then
+\[
+\int_{\bigcup T}dA(N) = \int_C K\,dA = \sum_{v\ \text{vertex}}K_v.
+\]
+
+\noindent\textit{Hw}: How many platonic surfaces by consider finite subgroup of $SO(3)$?
+
+\noindent For any \textit{polyhedron surface}, Gaussian curvature of polyhedron surface...
