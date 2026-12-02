@@ -2204,7 +2204,7 @@ $\chi\big(S_1\#S_2\big) = \chi\big(S_1\big) + \chi\big(S_2\big) - \chi\big(S^2\b
     \end{itemize}
 \end{proof}
 
-\section{Ungiven}
+\subsection{Polyhedron}
 
 \noindent Consider a cube $C$. Then $\forall$ face $F$ of $C$, $N(F) = \{p\}\subseteq S^2$. For any three faces $a, b, c$ that shares one vertex $v$, let $\{\bar{a}\} = N(a)$, $\{\bar{b}\} = N(b)$, $\{\bar{c}\} = N(c)$. Since every two points on $S^2$ can be connected by a great circle, then $\bar{a}, \bar{b}, \bar{c}$ bound a geodesic triangle $T$. Since $K = \frac{dA(N)}{dA}$, then
 \[
@@ -2213,4 +2213,626 @@ $\chi\big(S_1\#S_2\big) = \chi\big(S_1\big) + \chi\big(S_2\big) - \chi\big(S^2\b
 
 \noindent\textit{Hw}: How many platonic surfaces by consider finite subgroup of $SO(3)$?
 
-\noindent For any \textit{polyhedron surface}, Gaussian curvature of polyhedron surface...
+\noindent Consider a tetrahedron with $v$ one of its vertices. Denote the three faces
+having $v$ as a vertex by $P_1$, $P_2$ and $P_3$, and their unit normals
+by $N_1$, $N_2$ and $N_3$, respectively.
+\begin{itemize}
+    \item $N_1,N_2,N_3$ are points in $S^2$. Let $\gamma_1$ and $\gamma_2$ be the
+    great-circle arcs connecting $N_1$ to $N_2$ and $N_2$ to $N_3$,
+    respectively. Let $\alpha_2$ be their interior angle. Let $T_1$ and
+    $T_2$ be the tangents at $N_2$ pointing toward $N_1$ along
+    $\gamma_1$ and toward $N_3$ along $\gamma_2$, respectively.
+    \item Denote the edge common to $P_1$ and $P_2$ by $e_1$, the edge
+    common to $P_2$ and $P_3$ by $e_2$, and the angle between $e_1$ and
+    $e_2$ by $\theta_2$.
+\end{itemize}
+
+\begin{proposition}
+\begin{enumerate}
+    \item $T_1\perp e_1$ and $T_2\perp e_2$.
+    \item $\alpha_2=\angle(T_1,T_2)=\pi-\theta_2$.
+    \item The region in $S^2$ with vertices $\{N_i\}_{i=1}^n$ has area
+    \begin{align*}
+        2\pi-\sum_{i=1}^n\theta_i
+        &=2\pi-n\pi+\sum_{i=1}^n\alpha_i 
+        =(2-n)\pi+\sum_{i=1}^n\alpha_i,
+    \end{align*}
+    where $n$ is the number of triangular faces of the tetrahedron at $v$.
+\end{enumerate}
+\end{proposition}
+
+\begin{theorem}
+Let $S$ be a polyhedral surface in $\mathbb{R}^3$.
+\begin{enumerate}
+    \item If $S$ is closed (without boundary), then
+    \[
+        \sum_{v\in S}K(v)=2\pi\chi(S).
+    \]
+    \item If $S$ has boundary $\partial S$, then
+    \[
+        \sum_{v\in\operatorname{int}(S)}K(v)
+        +\sum_{v\in\partial S}\theta_{\mathrm{ext}}(v)=2\pi\chi(S).
+    \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\noindent\textbf{1.} Since $S$ is closed, in any triangulation of $S$,
+isolating all the triangles gives us two copies of each edge. Thus
+\begin{equation*}
+    3F=2E. \tag{$*$}
+\end{equation*}
+% The small triangle and vertex subscripts are indistinct in the scan.
+% Here sigma indexes a face and v its vertex.
+Writing $\theta_{\sigma,v}$ for the angle of the triangle $\sigma$ at $v$,
+we compute
+\begin{align*}
+    \sum_{v\in S}K(v)
+    &=\sum_{v\in S}
+      \left(2\pi-\sum_{\sigma\ni v}\theta_{\sigma,v}\right) \\
+    &=2\pi V-\sum_{v\in S}\sum_{\sigma\ni v}\theta_{\sigma,v} \\
+    &=2\pi V-\pi F \\
+    &\stackrel{(*)}{=}2\pi V-2\pi E+2\pi F
+     =2\pi\chi(S).
+\end{align*}
+
+\noindent\textbf{2.} Glue two copies of $S$ along $\partial S$. We get a
+closed surface, denoted by $2S$. Since $\partial S$ is a union of simple
+closed curves, $V_{\partial S}=E_{\partial S}$ and $F_{\partial S}=0$.
+Hence
+\begin{equation*}
+    \chi(2S)=\chi(S)+\chi(S)-\chi(\partial S)=2\chi(S).
+    \tag{$**$}
+\end{equation*}
+If $v\in\operatorname{int}(S)$, its curvature occurs twice in $2S$:
+\[
+    \sum_{v\in 2S\setminus\partial S}K_{2S}(v)
+    =2\sum_{v\in\operatorname{int}(S)}K_S(v).
+\]
+If $v\in\partial S$, write $\theta_{\mathrm{int},j}^{2S}(v)$ for the
+incident face angles at the glued vertex. Then
+\begin{align*}
+    K_{2S}(v)
+    &=2\pi-\sum_j\theta_{\mathrm{int},j}^{2S}(v) \\
+    &=\left(\pi-\frac12\sum_j\theta_{\mathrm{int},j}^{2S}(v)\right)
+     +\left(\pi-\frac12\sum_j\theta_{\mathrm{int},j}^{2S}(v)\right) \\
+    &=2\theta_{\mathrm{ext}}^S(v).
+\end{align*}
+Hence
+\begin{align*}
+    4\pi\chi(S)
+    &\stackrel{(**)}{=}2\pi\chi(2S)
+     =\sum_{v\in 2S}K_{2S}(v) \\
+    &=\sum_{v\in\partial S}K_{2S}(v)
+      +\sum_{v\in 2S\setminus\partial S}K_{2S}(v) \\
+    &=2\sum_{v\in\partial S}\theta_{\mathrm{ext}}^S(v)
+      +2\sum_{v\in\operatorname{int}(S)}K_S(v).
+    \qedhere
+\end{align*}
+\end{proof}
+
+\noindent\textbf{Examples}
+\begin{itemize}
+    \item \textit{Octahedron}. $S$ is a closed oriented surface with
+    eight equilateral triangular faces. Then $V=6$, $E=12$ and $F=8$.
+    By symmetry,
+    \[
+        \sum_v K(v)=6K(v)
+        =6\left(2\pi-4\cdot\frac{\pi}{3}\right)
+        =6\cdot\frac{2\pi}{3}=4\pi.
+    \]
+    \underline{Check}: $\chi(S)=\chi(S^2)=2$, since $S\cong S^2$.
+
+    \item \textit{Square torus}. Denote the outer and inner vertices by
+    $v_{\mathrm{out}}$ and $v_{\mathrm{in}}$, respectively. Then
+    \begin{align*}
+        K(v_{\mathrm{in}})
+        &=2\pi-2\left(\frac{\pi}{2}\right)
+                -2\left(\frac{3\pi}{4}\right)=-\frac{\pi}{2}, \\
+        K(v_{\mathrm{out}})
+        &=2\pi-3\left(\frac{\pi}{2}\right)=\frac{\pi}{2}.
+    \end{align*}
+    Thus $\sum_v K(v)=0$.
+
+    \item Let $S$ be a cube with one face removed. Then
+    \begin{align*}
+        K(v_{\mathrm{int}})
+        &=2\pi-3\left(\frac{\pi}{2}\right)=\frac{\pi}{2}, \\
+        \theta_{\mathrm{ext}}(v_{\mathrm{bdy}})
+        &=\pi-2\left(\frac{\pi}{2}\right)=0.
+    \end{align*}
+    \underline{Check}:
+    \[
+        \sum_{v\in\operatorname{int}(S)}K(v)
+        +\sum_{v\in\partial S}\theta_{\mathrm{ext}}(v)
+        =4\left(\frac{\pi}{2}\right)+4(0)=2\pi=2\pi\cdot 1.
+    \]
+    \item HW: Calculate for all the Platonic surfaces, and then
+    remove two faces from each one: 
+    Let $p$ be the number of sides of each face, and let $q$ be the number of
+faces meeting at each vertex. Then we have the following table for the
+Platonic surfaces.
+
+\begingroup
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.75}
+\begin{center}
+\small
+\begin{tabular}{@{}l|c|c|c|c|c@{}}
+    & $(p,q)$ & $(V,E,F)$ & \shortstack{interior\\angle}
+    & $K(v)$ & \shortstack{total Gaussian\\curvature} \\ \hline
+    tetrahedron      & $(3,3)$ & $(4,6,4)$    & $\dfrac{\pi}{3}$  & $\pi$              & $4\pi$ \\ \hline
+    hexahedron (cube)& $(4,3)$ & $(8,12,6)$   & $\dfrac{\pi}{2}$  & $\dfrac{\pi}{2}$   & $4\pi$ \\ \hline
+    octahedron       & $(3,4)$ & $(6,12,8)$   & $\dfrac{\pi}{3}$  & $\dfrac{2\pi}{3}$  & $4\pi$ \\ \hline
+    dodecahedron     & $(5,3)$ & $(20,30,12)$ & $\dfrac{3\pi}{5}$ & $\dfrac{\pi}{5}$   & $4\pi$ \\ \hline
+    icosahedron      & $(3,5)$ & $(12,30,20)$ & $\dfrac{\pi}{3}$  & $\dfrac{\pi}{3}$   & $4\pi$
+\end{tabular}
+\end{center}
+
+\noindent Furthermore, if we remove two faces of a Platonic surface,
+we obtain a surface with boundary.
+% The shared-vertex case has a singular point, as explained in the remark below.
+\begin{itemize}
+    \item The two removed faces share one common edge.
+    \nopagebreak
+    \begin{center}
+    \small
+    \begin{tabular}{@{}l|c|c|c|c@{}}
+        & $\sum K(v_{\mathrm{int}})$
+        & \shortstack{Sum of exterior angles\\at boundary vertices\\with one face removed}
+        & \shortstack{Sum of exterior angles\\at boundary vertices\\with two faces removed}
+        & total \\ \hline
+        tetrahedron       & \shortstack{no interior\\vertex}
+        & $2\bigl(\frac{\pi}{3}\bigr)$  & $2\bigl(\frac{2\pi}{3}\bigr)$ & $2\pi$ \\ \hline
+        hexahedron (cube) & $2\bigl(\frac{\pi}{2}\bigr)$
+        & $4(0)$                         & $2\bigl(\frac{\pi}{2}\bigr)$  & $2\pi$ \\ \hline
+        octahedron        & $2\bigl(\frac{2\pi}{3}\bigr)$
+        & $2(0)$                         & $2\bigl(\frac{\pi}{3}\bigr)$  & $2\pi$ \\ \hline
+        dodecahedron      & $12\bigl(\frac{\pi}{5}\bigr)$
+        & $6\bigl(-\frac{\pi}{5}\bigr)$ & $2\bigl(\frac{2\pi}{5}\bigr)$ & $2\pi$ \\ \hline
+        icosahedron       & $8\bigl(\frac{\pi}{3}\bigr)$
+        & $2\bigl(-\frac{\pi}{3}\bigr)$ & $2(0)$                        & $2\pi$
+    \end{tabular}
+    \end{center}
+
+    \item The two removed faces share one common vertex.
+    \nopagebreak
+    \begin{center}
+    \small
+    \begin{tabular}{@{}l|c|c|c|c@{}}
+        & $\sum K(v_{\mathrm{int}})$
+        & \shortstack{Sum of exterior angles\\at boundary vertices\\with one face removed}
+        & \shortstack{Exterior angle at the\\boundary vertex with\\two faces removed}
+        & total \\ \hline
+        octahedron  & $1\bigl(\frac{2\pi}{3}\bigr)$ & $4(0)$
+        & $1(?)$          & $0$ \\ \hline
+        icosahedron & $7\bigl(\frac{\pi}{3}\bigr)$  & $4\bigl(-\frac{\pi}{3}\bigr)$
+        & $1(\text{??})$  & $0$
+    \end{tabular}
+    \end{center}
+
+    \begin{samepage}
+    \noindent\underline{Remark}:
+    \begin{itemize}
+        \item Since $q=3$ for the tetrahedron, hexahedron and dodecahedron,
+        this case is impossible for these three surfaces.
+        \item The exterior angle at the common boundary vertex
+        $v_{\mathrm{bdy}}$ is not well-defined, since there is no single
+        interior angle there. Hence we can only define the two entries by
+        \[
+            ? := 0-\frac{2\pi}{3}
+            \qquad\text{and}\qquad
+            \text{??} := 0-\left(7\left(\frac{\pi}{3}\right)
+                                +4\left(-\frac{\pi}{3}\right)\right).
+        \]
+    \end{itemize}
+    \end{samepage}
+
+    \item The two removed faces are disjoint.
+    \nopagebreak
+    \begin{center}
+    \small
+    \begin{tabular}{@{}l|c|c|c@{}}
+        & $\sum K(v_{\mathrm{int}})$ & $\sum\theta_{\mathrm{ext}}(v_{\mathrm{bdy}})$ & total \\ \hline
+        % Manuscript: 4(0). Two disjoint square faces have 8 boundary vertices.
+        hexahedron (cube) & no interior vertex & $4(0)$ & $0$ \\ \hline
+        % Manuscript: 8(0). Two disjoint triangular faces have 6 boundary vertices.
+        octahedron        & no interior vertex & $8(0)$ & $0$ \\ \hline
+        dodecahedron      & $10\bigl(\frac{\pi}{5}\bigr)$ & $10\bigl(-\frac{\pi}{5}\bigr)$ & $0$ \\ \hline
+        icosahedron       & $6\bigl(\frac{\pi}{3}\bigr)$  & $6\bigl(-\frac{\pi}{3}\bigr)$  & $0$
+    \end{tabular}
+    \end{center}
+\end{itemize}
+\endgroup
+\end{itemize}
+
+
+\subsection{Gauss--Bonnet Theorem}
+
+\begin{theorem}
+\textit{Gauss--Bonnet}. Let $R\subseteq S$ be a region bounded by
+finitely many simple closed piecewise regular curves
+$\{C_i\}_{i=1}^n$. With the induced boundary orientation,
+\[
+    \sum_{i=1}^n\int_{C_i}K_g\,ds+\iint_R K\,dA
+    +\sum_{j=1}^k\theta_{j,\mathrm{ext}}=2\pi\chi(R).
+\]
+\end{theorem}
+
+\begin{proof}
+Triangulate $R$ so that each triangle satisfies the hypotheses of the
+local Hopf index theorem. Apply that theorem to each triangle. The
+integrals of $K_g$ along shared edges cancel, so
+\[
+    \sum_{i=1}^n\int_{C_i}K_g\,ds+\iint_R K\,dA
+    +\sum_{j=1}^F\sum_{\ell=1}^3\theta_{j,\ell}=2\pi F,
+\]
+where $\theta_{j,\ell}$ are the exterior angles of the $j$th triangle
+in $R$. Thus
+\begin{equation*}
+    \sum_{i=1}^n\int_{C_i}K_g\,ds+\iint_R K\,dA
+    +3\pi F-\sum\theta_{\mathrm{int}}=2\pi F. \tag{$*$}
+\end{equation*}
+
+\noindent When adding up the interior angles, we get $2\pi$ at each
+interior vertex. On the boundary $\partial R=\bigcup_{i=1}^n C_i$, the
+interior angle $\theta_{\mathrm{int}}(v_{\mathrm{bdy}})$ can be computed
+as $\pi-\theta_{\mathrm{ext}}(v_{\mathrm{bdy}})$. Hence
+\begin{equation*}
+    \sum\theta_{\mathrm{int}}
+    =2\pi V_{\mathrm{int}}+\pi V_{\mathrm{bdy}}
+     -\sum_{j=1}^k\theta_{j,\mathrm{ext}}. \tag{$**$}
+\end{equation*}
+We also have
+\begin{align*}
+    V_{\mathrm{bdy}}&=E_{\mathrm{bdy}}, \tag{$\dagger$}\\
+    3F&=2E_{\mathrm{int}}+E_{\mathrm{bdy}}. \tag{$\dagger\dagger$}
+\end{align*}
+The second formula follows by isolating the triangles. Thus
+\begin{align*}
+    &\sum_{i=1}^n\int_{C_i}K_g\,ds+\iint_R K\,dA
+      +\sum_{j=1}^k\theta_{j,\mathrm{ext}} \\
+    &\quad\stackrel{(*),(**)}{=}
+       2\pi V_{\mathrm{int}}+\pi V_{\mathrm{bdy}}-3\pi F+2\pi F \\
+    &\quad\stackrel{(\dagger\dagger)}{=}
+       2\pi V-\pi V_{\mathrm{bdy}}
+       -\pi(2E_{\mathrm{int}}+E_{\mathrm{bdy}})+2\pi F \\
+    &\quad=2\pi(V-E+F)-\pi V_{\mathrm{bdy}}+\pi E_{\mathrm{bdy}} \\
+    &\quad\stackrel{(\dagger)}{=}2\pi\chi(R). \qedhere
+\end{align*}
+\end{proof}
+
+\begin{corollary}
+Let $S$ be a closed oriented surface of genus $g$. Then
+\[
+    \iint_S K\,dA=2\pi\chi(S)=2\pi(2-2g).
+\]
+\end{corollary}
+
+\noindent\textbf{Examples}
+\begin{itemize}
+    \item Consider the unit sphere $S^2$. Let $\gamma_1$ be the equator
+    and let $\gamma_2$ be the circle of latitude $45^\circ$. Denote the
+    region bounded by $\gamma_1$ and $\gamma_2$ on $S^2$ by $R$.
+    Since $\gamma_1$ is a geodesic, the Gauss--Bonnet theorem gives
+    \[
+        \int_{\gamma_2}K_g\,ds+\iint_R 1\,dA=0.
+    \]
+    Hence, with the boundary orientation of $R$,
+    \begin{align*}
+        \int_{\gamma_2}K_g\,ds
+        &=-\iint_R dA=-\operatorname{area}(R)
+         =-2\pi\sin\frac{\pi}{4}
+         =-\sqrt{2}\,\pi.
+    \end{align*}
+
+    % The superscripts in the Weierstrass data are faint. Their signs
+    % are read using the parametrization on the next line.
+    \item Let $S$ be the surface given by $f=e^z$, $g=e^{-z}$.
+    By the Weierstrass--Enneper integral representation, $S$ has the
+    coordinate patch
+    \[
+        X(u,v)=2\bigl(\cosh u\cos v,-\cosh u\sin v,u\bigr),
+        \qquad u\in\mathbb{R},\quad 0\leq v\leq 2\pi.
+    \]
+    Then
+    \begin{align*}
+        X_u&=2\bigl(\sinh u\cos v,-\sinh u\sin v,1\bigr), \\
+        X_v&=2\bigl(-\cosh u\sin v,-\cosh u\cos v,0\bigr).
+    \end{align*}
+    Hence
+    \begin{align*}
+         X_{uu}&=2\bigl(\cosh u\cos v,-\cosh u\sin v,0\bigr), \\
+         X_{uv}&=2\bigl(-\sinh u\sin v,-\sinh u\cos v,0\bigr), \\
+         X_{vv}&=2\bigl(-\cosh u\cos v,\cosh u\sin v,0\bigr), \\
+        N&=\frac{1}{\cosh u}\bigl(\cos v,-\sin v,-\sinh u\bigr).
+    \end{align*}
+    The coefficients of the fundamental forms are
+    \[
+        E=4\cosh^2u,\quad F=0,\quad G=4\cosh^2u,
+        \qquad e=2,\quad f=0,\quad g=-2.
+    \]
+    Therefore
+    \begin{equation*}
+        K=\frac{eg-f^2}{EG-F^2}
+         =\frac{-4}{16\cosh^4u}
+         =-\frac{1}{4\cosh^4u}<0. \tag{$*$}
+    \end{equation*}
+
+    \noindent Note that the curve
+    $X(0,v)=2(\cos v,-\sin v,0)$ is the unique closed geodesic
+    on $S$.
+    \begin{itemize}
+        \item The curve
+        $\alpha(s)=2\bigl(\cos\tfrac{s}{2},\sin\tfrac{s}{2},0\bigr)$
+        reparametrizes the same circle. Then
+        \begin{align*}
+            \alpha'(s)
+            &=\bigl(-\sin\tfrac{s}{2},\cos\tfrac{s}{2},0\bigr), \\
+            \alpha''(s)
+            &=-\tfrac12\bigl(\cos\tfrac{s}{2},\sin\tfrac{s}{2},0\bigr)
+              \parallel N\bigl(\alpha(s)\bigr).
+        \end{align*}
+        Hence $\det\bigl(N(\alpha(s)),\alpha'(s),\alpha''(s)\bigr)=0$,
+        so $\alpha$ is a geodesic.
+
+        \item Suppose on the contrary that there is another closed
+        geodesic $\gamma$ on $S$. Denote the curve $X(0,v)$ by
+        $\gamma_0$.
+        \begin{itemize}
+            \item If $\gamma\cap\gamma_0=\varnothing$, consider the
+            region $R$ bounded by $\gamma$ and $\gamma_0$. Since
+            $\chi(R)=0$, the Gauss--Bonnet theorem gives
+            \[
+                \iint_R K\,dA=0,
+            \]
+            contradicting $(*)$.
+
+            \item If $\gamma\cap\gamma_0\neq\varnothing$, then by
+            the closedness of $\gamma$ and $\gamma_0$, their intersection
+            must contain at least two points, say $p$ and $q$. Consider
+            the region $R'$ bounded by arcs of $\gamma$ and $\gamma_0$
+            with endpoints $p$ and $q$. Since $\chi(R')=1$, the
+            Gauss--Bonnet theorem gives
+            \[
+                2\pi=\iint_{R'}K\,dA+\theta_1+\theta_2,
+            \]
+            where $\theta_1$ and $\theta_2$ are the exterior angles at
+            $p$ and $q$, respectively. Since
+            $0<\theta_1,\theta_2<\pi$, we get
+            % The last handwritten inequality is faint. Its sign follows
+            % from the displayed equality and the bounds on both angles.
+            \[
+                \iint_{R'}K\,dA=2\pi-\theta_1-\theta_2>0,
+            \]
+            contradicting $(*)$.
+        \end{itemize}
+    \end{itemize}
+\end{itemize}
+
+\section{Poincar\'e--Hopf Theorem}
+
+\subsection{Index of a Vector Field on the Plane}
+
+\begin{definition}
+\textit{Index of a vector field along a curve}.
+Let $F$ be a smooth vector field on $\mathbb{R}^2$, and let $\gamma$ be
+a closed curve along which $F\neq 0$. We define the \textit{index of
+$F$ along $\gamma$} by
+\[
+    \operatorname{ind}_{\gamma}(F)
+    :=\frac{1}{2\pi}\oint_{\gamma}d\theta,
+\]
+where $\theta$ is the oriented angle from the positive $x$-axis to $F$,
+followed continuously as $\gamma$ is traversed.
+\end{definition}
+
+\begin{lemma}
+If $\gamma_1$ can be deformed into $\gamma_2$ through closed curves
+on which $F\neq 0$, then
+\[
+    \operatorname{ind}_{\gamma_1}(F)=\operatorname{ind}_{\gamma_2}(F).
+\]
+\end{lemma}
+
+\noindent\textbf{Remark}: This lemma makes the following definition
+independent of the choice of curve.
+
+\begin{definition}
+\textit{Index of a vector field at a point}.
+Let $p$ be a point and suppose that $F\neq 0$ on $D\setminus\{p\}$
+for some small disk $D$ containing $p$. Given any positively oriented
+simple closed curve $\gamma\subseteq D\setminus\{p\}$ enclosing $p$,
+define
+\[
+    \operatorname{ind}_p(F):=\frac{1}{2\pi}\oint_{\gamma}d\theta.
+\]
+\end{definition}
+
+\begin{proposition}
+If $F(p)\neq 0$, then $\operatorname{ind}_p(F)=0$.
+\end{proposition}
+
+\begin{proof}
+Choose $D$ small enough that $F\neq 0$ throughout $D$.
+By the lemma, we may contract $\gamma$ to $p$ inside $D$.
+The angle is constant along the resulting constant curve, so
+$\operatorname{ind}_p(F)=0$.
+\end{proof}
+
+\subsection{Index on Surfaces}
+
+\begin{definition}
+\textit{Index on a surface}.
+Let $S\subseteq\mathbb{R}^3$ be an oriented regular surface, and let
+$X:U\subseteq\mathbb{R}^2\to S$ be a positively oriented coordinate
+patch around $p\in S$. Suppose that the tangent vector field $F$ is
+nonzero on a punctured neighborhood of $p$. Take a sufficiently small
+positively oriented simple loop $\gamma$ around $p$ in the patch, and
+set $\theta:=\angle(F,X_u)$, the oriented angle from $X_u$ to $F$.
+We define the index of $F$ at $p$ on $S$ by
+\[
+    \operatorname{ind}_p(F):=\frac{1}{2\pi}\oint_{\gamma}d\theta.
+\]
+\end{definition}
+
+\subsection{Poincar\'e--Hopf Theorem}
+
+\begin{theorem}
+\textit{Poincar\'e--Hopf}. Let $S$ be a compact, connected, oriented
+regular surface without boundary. Let $F$ be a smooth tangent vector
+field with finitely many zeros $p_1,\ldots,p_n$. Then
+\[
+    \sum_{i=1}^n\operatorname{ind}_{p_i}(F)=\chi(S).
+\]
+\end{theorem}
+
+\begin{lemma}
+Let $\{e_1,e_2,N\}$ be a positively oriented orthonormal frame along
+a curve $\gamma$ on $S$ parametrized by arc length $s$. Let
+$\theta:=\angle(\gamma',e_1)$, the oriented angle from $e_1$ to
+$\gamma'$. Then
+\[
+    K_g=\theta'+\langle e_1',e_2\rangle.
+\]
+\end{lemma}
+
+\begin{proof}
+By the definition of $\theta$,
+$\gamma'=\cos\theta\,e_1+\sin\theta\,e_2$. Thus
+\begin{align*}
+    \gamma''
+    &=-\sin\theta\,\theta'e_1+\cos\theta\,e_1'
+      +\cos\theta\,\theta'e_2+\sin\theta\,e_2', \\
+    N\times\gamma'
+    &=N\times(\cos\theta\,e_1+\sin\theta\,e_2)
+      =\cos\theta\,e_2-\sin\theta\,e_1.
+\end{align*}
+Since $\langle e_i',e_i\rangle=0$ for $i=1,2$ and
+$\langle e_1,e_2'\rangle=-\langle e_1',e_2\rangle$, we obtain
+\begin{align*}
+    K_g
+    &=\langle\gamma'',N\times\gamma'\rangle \\
+    &=\theta'\sin^2\theta+\cos^2\theta\,\langle e_1',e_2\rangle
+      +\theta'\cos^2\theta-\sin^2\theta\,\langle e_1,e_2'\rangle \\
+    &=\theta'+\langle e_1',e_2\rangle. \qedhere
+\end{align*}
+\end{proof}
+
+\begin{proof}[Proof of the Poincar\'e--Hopf theorem]
+Choose disjoint small disks $D_i$ centered at $p_i$, each contained in
+a positively oriented coordinate patch and having smooth boundary.
+Let $C_i:=\partial D_i$ with its positive orientation, and set
+\[
+    M:=S\setminus\bigcup_{i=1}^n\operatorname{int}(D_i).
+\]
+On $M$, set $e_1:=F/\|F\|$ and $e_2:=N\times e_1$.
+
+\noindent\textbf{Claim 1}. For each $i$,
+\[
+    2\pi\operatorname{ind}_{p_i}(F)
+    =\iint_{D_i}K\,dA+\oint_{C_i}\langle e_1',e_2\rangle\,ds.
+\]
+
+\noindent\textit{Proof of Claim 1}.
+Let $\gamma$ parametrize $C_i$ by arc length. Along $C_i$, let
+$\theta:=\angle(\gamma',e_1)$ and
+\[
+    \beta:=\angle(e_1,X_u)
+    =\angle(\gamma',X_u)-\angle(\gamma',e_1)
+    =\angle(\gamma',X_u)-\theta
+    \pmod{2\pi}.
+\]
+Hence
+\[
+    2\pi\operatorname{ind}_{p_i}(F)
+    =\oint_{C_i}d\beta
+    =\oint_{C_i}d\angle(\gamma',X_u)-\oint_{C_i}d\theta.
+\]
+By Hopf's index theorem for a positively oriented simple closed curve,
+$\oint_{C_i}d\angle(\gamma',X_u)=2\pi$.
+By the lemma,
+\[
+    \oint_{C_i}d\theta=\oint_{C_i}\theta'\,ds
+    =\oint_{C_i}K_g\,ds-\oint_{C_i}\langle e_1',e_2\rangle\,ds.
+\]
+Therefore
+\begin{align*}
+    2\pi\operatorname{ind}_{p_i}(F)
+    &=2\pi-\oint_{C_i}K_g\,ds+\oint_{C_i}\langle e_1',e_2\rangle\,ds \\
+    &=\iint_{D_i}K\,dA+\oint_{C_i}\langle e_1',e_2\rangle\,ds,
+\end{align*}
+where the last equality is Gauss--Bonnet on the disk $D_i$.
+\hfill$\square$
+
+\noindent Summing Claim 1 over $i$ gives
+\begin{equation*}
+    2\pi\sum_{i=1}^n\operatorname{ind}_{p_i}(F)
+    =\sum_{i=1}^n\iint_{D_i}K\,dA
+     +\sum_{i=1}^n\oint_{C_i}\langle e_1',e_2\rangle\,ds.
+    \tag{$*$}
+\end{equation*}
+
+\noindent Now consider a positively oriented triangle $T$ in a
+triangulation of $M$. Along each smooth edge, $\theta$ is the angle
+from $e_1$ to the positively oriented unit tangent. At a vertex $v$,
+the tangent jumps by the signed exterior angle
+$\theta_{\mathrm{ext}}(v)$. Since the frame extends over the disk $T$,
+the total turn of the boundary tangent relative to this frame is
+$2\pi$. Thus
+\[
+    \sum_{a\text{ edge of }T}\int_a\theta'\,ds
+    +\sum_{v\text{ vertex of }T}\theta_{\mathrm{ext}}(v)=2\pi.
+\]
+Using the lemma on each edge and Gauss--Bonnet on $T$, we get
+\begin{align*}
+    \oint_{\partial T}\langle e_1',e_2\rangle\,ds
+    &=\oint_{\partial T}K_g\,ds
+      -\sum_{a\text{ edge of }T}\int_a\theta'\,ds \\
+    &=\left(2\pi-\iint_T K\,dA-\sum_v\theta_{\mathrm{ext}}(v)\right)
+      -\left(2\pi-\sum_v\theta_{\mathrm{ext}}(v)\right) \\
+    &=-\iint_T K\,dA.
+\end{align*}
+
+\noindent In the sum over all triangles, each shared edge is traversed
+twice in opposite directions. Its two integrals of
+$\langle e_1',e_2\rangle\,ds$ cancel. Thus
+\[
+    \iint_M K\,dA=-\oint_{\partial M}\langle e_1',e_2\rangle\,ds.
+\]
+Since $C_i$ is oriented as the boundary of $D_i$, the oriented boundary
+of $M$ is $\partial M=-\sum_{i=1}^n C_i$. Hence
+\begin{align*}
+    2\pi\sum_{i=1}^n\operatorname{ind}_{p_i}(F)
+    &\stackrel{(*)}{=}\sum_{i=1}^n\iint_{D_i}K\,dA
+      -\oint_{\partial M}\langle e_1',e_2\rangle\,ds \\
+    &=\sum_{i=1}^n\iint_{D_i}K\,dA+\iint_M K\,dA
+      =\iint_S K\,dA.
+\end{align*}
+By Gauss--Bonnet on the closed surface $S$,
+$\iint_S K\,dA=2\pi\chi(S)$. Therefore
+\[
+    \sum_{i=1}^n\operatorname{ind}_{p_i}(F)=\chi(S). \qedhere
+\]
+\end{proof}
+
+\noindent\textbf{Remark}: Since the index at every point where
+$F(p)\neq 0$ is zero, we may also write
+\[
+    \sum_{p\in S}\operatorname{ind}_p(F)=\chi(S).
+\]
+
+\begin{corollary}
+\textit{Hairy Ball Theorem}. Every smooth tangent vector field on
+$S^2$ must vanish at some point.
+\end{corollary}
+
+\begin{proof}
+Suppose that $F$ is a smooth tangent vector field that is nonzero
+everywhere on $S^2$. By the Poincar\'e--Hopf theorem,
+\[
+    \sum_{p\in S^2}\operatorname{ind}_p(F)=\chi(S^2)=2.
+\]
+But $F(p)\neq 0$ at every point, so every term in the sum is zero.
+This gives a contradiction.
+\end{proof}
